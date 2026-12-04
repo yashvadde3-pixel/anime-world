@@ -1,1 +1,57 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b18">
+<title>Anime World</title>
+<style>
+:root{--bg:#080a16;--panel:#11152a;--panel2:#191f3b;--muted:#9ba4c5;--cyan:#21e4df;--purple:#8b72ff;--white:#f6f7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#20264d 0,#0b0e20 42%,#070914 100%);color:var(--white);font-family:Inter,system-ui,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#090b18eF;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12;padding:15px clamp(16px,4vw,54px);display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:21px;font-weight:900;letter-spacing:1px}.logo span{color:var(--cyan)}nav{display:flex;gap:22px;color:#c3c9e1;font-size:13px}nav a{color:inherit;text-decoration:none}nav a:hover{color:var(--cyan)}
+.wrap{max-width:1200px;margin:auto;padding:25px clamp(16px,4vw,54px) 60px}
+.hero{min-height:310px;border-radius:25px;padding:clamp(25px,5vw,55px);display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(100deg,#10162e 0%,#171b39dd 48%,#171b3980 100%),radial-gradient(circle at 80% 40%,#6c54d9,#18264b 45%,#10162e 75%);border:1px solid #ffffff18;box-shadow:0 20px 70px #0007}
+.hero:after{content:"影";position:absolute;right:8%;top:-55px;font-size:350px;font-weight:900;color:#ffffff0b;line-height:1}
+.hero-content{position:relative;z-index:1;max-width:550px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:3px;font-weight:800}.hero h1{font-size:clamp(36px,7vw,68px);line-height:.98;margin:15px 0}.hero p{color:#c0c7df;max-width:440px;line-height:1.6;font-size:14px}.btn{border:0;border-radius:30px;padding:12px 20px;font-weight:800;background:var(--cyan);color:#07121c;cursor:pointer;margin:10px 8px 0 0}.btn.secondary{background:#ffffff16;color:white;border:1px solid #ffffff2a}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:34px 0 15px}.section-head h2{font-size:19px;margin:0}.section-head small{color:var(--muted)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.search{flex:1;min-width:190px;background:#11162b;border:1px solid #ffffff1a;border-radius:12px;padding:12px 15px;color:white;outline:none}.filter{background:#171d36;color:#dfe5ff;border:1px solid #ffffff1a;border-radius:12px;padding:11px 14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.card{background:linear-gradient(160deg,#1a2140,#101427);border:1px solid #ffffff12;border-radius:16px;overflow:hidden;transition:.2s;cursor:pointer}.card:hover{transform:translateY(-5px);border-color:#21e4df88}.poster{height:175px;display:flex;align-items:end;padding:15px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--a),var(--b))}.poster:before{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff33;border-radius:50%;right:-28px;top:-45px;box-shadow:0 0 0 18px #ffffff08,0 0 0 38px #ffffff06}.poster:after{content:attr(data-mark);position:absolute;right:16px;top:12px;font-size:74px;font-weight:1000;color:#ffffff25}.poster strong{z-index:1;font-size:22px;text-shadow:0 2px 15px #0009}.meta{padding:13px}.meta h3{margin:0 0 6px;font-size:15px}.meta p{margin:0;color:var(--muted);font-size:11px}.tag{display:inline-block;margin-top:10px;padding:5px 9px;border-radius:20px;background:#21e4df18;color:var(--cyan);font-size:10px;font-weight:800}
+.empty{display:none;color:var(--muted);padding:25px;text-align:center}.bottom{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:36px;color:var(--muted);font-size:12px}
+.modal{position:fixed;inset:0;background:#03040bdc;display:none;place-items:center;padding:20px;z-index:10}.modal.show{display:grid}.dialog{max-width:480px;width:100%;background:#151a32;border:1px solid #ffffff25;border-radius:20px;padding:24px;box-shadow:0 20px 80px #000b}.dialog h2{margin-top:0}.dialog p{color:#c0c7df;line-height:1.6}.close{float:right;background:#ffffff18;color:white;border:0;border-radius:50%;width:32px;height:32px;cursor:pointer}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}nav{gap:12px}.hero{min-height:280px}}
+@media(max-width:480px){nav a:not(:first-child){display:none}.grid{gap:11px}.poster{height:145px}.poster strong{font-size:18px}.meta{padding:11px}.hero h1{font-size:42px}}
+</style>
+</head>
+<body>
+<header><div class="logo">ANIME <span>WORLD</span></div><nav><a href="#home">Home</a><a href="#discover">Discover</a><a href="#watchlist">My List</a></nav></header>
+<main class="wrap" id="home">
+<section class="hero"><div class="hero-content"><div class="eyebrow">YOUR ANIME UNIVERSE</div><h1>Find your next<br>anime adventure.</h1><p>Explore anime worlds, discover new characters and keep your favourite shows together in one place.</p><button class="btn" onclick="document.getElementById('discover').scrollIntoView({behavior:'smooth'})">Explore Anime</button><button class="btn secondary" onclick="showList()">My Watchlist</button></div></section>
+<div class="section-head" id="discover"><h2>Discover Anime</h2><small id="count">8 titles</small></div>
+<div class="tools"><input class="search" id="search" placeholder="Search anime or genre..." oninput="render()"><select class="filter" id="genre" onchange="render()"><option value="all">All genres</option><option>Action</option><option>Adventure</option><option>Fantasy</option><option>Comedy</option></select><select class="filter" id="sort" onchange="render()"><option value="popular">Popular</option><option value="az">A–Z</option></select></div>
+<div class="grid" id="grid"></div><div class="empty" id="empty">No anime found. Try another search.</div>
+<div class="section-head" id="watchlist"><h2>My Watchlist</h2><small>Saved titles</small></div><div class="grid" id="saved"></div>
+<div class="bottom">ANIME WORLD · Made for anime fans · Demo website</div>
+</main>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="dialog"><button class="close" onclick="closeModal()">×</button><div class="eyebrow">ANIME DETAILS</div><h2 id="detailTitle"></h2><p id="detailText"></p><button class="btn" id="saveBtn">Add to My List</button></div></div>
+<script>
+const anime=[
+ {name:"Dragon Ball",genre:"Action",year:1986,mark:"悟",a:"#f28b27",b:"#9b2f3d",desc:"Join Goku and friends on an adventure filled with training, friendship and exciting battles."},
+ {name:"Demon Slayer",genre:"Action",year:2019,mark:"鬼",a:"#235e72",b:"#4a285e",desc:"A young swordsman sets out on a journey to protect the people he loves."},
+ {name:"Naruto",genre:"Adventure",year:2002,mark:"忍",a:"#e28b32",b:"#633d80",desc:"Follow a young ninja chasing a dream and building lasting friendships."},
+ {name:"Jujutsu Kaisen",genre:"Action",year:2020,mark:"呪",a:"#293b70",b:"#742d4d",desc:"A thrilling supernatural adventure with mysterious curses and brave students."},
+ {name:"One Piece",genre:"Adventure",year:1999,mark:"海",a:"#238c9a",b:"#23436f",desc:"Set sail with a crew of friends searching for the ultimate treasure."},
+ {name:"My Hero Academia",genre:"Fantasy",year:2016,mark:"力",a:"#27745d",b:"#273e78",desc:"A student works hard to become a hero in a world full of special abilities."},
+ {name:"Spy x Family",genre:"Comedy",year:2022,mark:"家",a:"#b77a42",b:"#5b3b83",desc:"An unusual family tries to keep their secret lives from getting in the way."},
+ {name:"Fullmetal Alchemist",genre:"Fantasy",year:2009,mark:"錬",a:"#a64a38",b:"#384d78",desc:"Two brothers travel in search of a way to restore what they have lost."}
+];
+let saved=JSON.parse(localStorage.getItem("animeWorldSaved")||"[]"),active="";
+function card(x){return `<article class="card" onclick="details('${x.name}')"><div class="poster" style="--a:${x.a};--b:${x.b}" data-mark="${x.mark}"><strong>${x.name}</strong></div><div class="meta"><h3>${x.name}</h3><p>${x.genre} · ${x.year}</p><span class="tag">${saved.includes(x.name)?"✓ SAVED":"ANIME"}</span></div></article>`}
+function render(){let q=document.getElementById("search").value.toLowerCase(),g=document.getElementById("genre").value,s=document.getElementById("sort").value;let list=anime.filter(x=>(x.name.toLowerCase().includes(q)||x.genre.toLowerCase().includes(q))&&(g==="all"||x.genre===g));if(s==="az")list.sort((a,b)=>a.name.localeCompare(b.name));document.getElementById("grid").innerHTML=list.map(card).join("");document.getElementById("empty").style.display=list.length?"none":"block";document.getElementById("count").textContent=list.length+" titles";document.getElementById("saved").innerHTML=anime.filter(x=>saved.includes(x.name)).map(card).join("")||'<p style="color:#9ba4c5">Your watchlist is empty. Open an anime and save it here.</p>'}
+function details(n){let x=anime.find(a=>a.name===n);active=n;document.getElementById("detailTitle").textContent=x.name;document.getElementById("detailText").textContent=x.desc+" Genre: "+x.genre+" · "+x.year;document.getElementById("saveBtn").textContent=saved.includes(n)?"Remove from My List":"Add to My List";document.getElementById("saveBtn").onclick=()=>{saved=saved.includes(n)?saved.filter(v=>v!==n):[...saved,n];localStorage.setItem("animeWorldSaved",JSON.stringify(saved));details(n);render()};document.getElementById("modal").classList.add("show")}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+function showList(){document.getElementById("watchlist").scrollIntoView({behavior:"smooth"})}
+render();
+</script>
+</body>
+</html>
